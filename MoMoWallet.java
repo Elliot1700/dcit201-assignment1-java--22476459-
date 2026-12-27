@@ -1,3 +1,4 @@
+    //Question 1: Implement a MoMoWallet class:
 public class MoMoWallet {
 
     // 1. Private fields (Encapsulation)
