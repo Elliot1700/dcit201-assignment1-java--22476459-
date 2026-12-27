@@ -2,6 +2,7 @@
 public class Taxi extends Vehicle {
 
     private boolean airConditioned;
+    private double baseFare;
 
     // Constructor
     public Taxi(String reg, double baseFare,
@@ -9,18 +10,15 @@ public class Taxi extends Vehicle {
 
         super(reg, 4, baseFare);
         this.airConditioned = airConditioned;
+        this.baseFare = baseFare;
     }
 
     // Override calculateFare
-    @Override
     public double calculateFare(double km) {
-
-        double fare = super.calculateFare(km);
-
+        double fare = baseFare * km;
         if (airConditioned) {
             fare = fare * 1.20;
         }
-
         return fare;
     }
 
