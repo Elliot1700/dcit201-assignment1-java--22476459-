@@ -17,13 +17,34 @@ java WalletTest
 ### Output
 
 
-[Paste your actual output here]
+======== DEPOSIT TESTS ========
+Deposit 100 to wallet1: true
+Deposit -50 to wallet1: false
+======== WITHDRAWAL TESTS ========
+WITHDRAWAL SUCCESSFUL: false
+Insufficient funds: false
+Incorrect PIN: false
+Breaks daily limit: false
+======== TRANSFER TEST ========
+Successful Transfer: true
+======== CHANGE PIN TEST ========
+Successful Change PIN: true
+Withdraw with new PIN: false
+======== INVALID PHONE TESTS ========
+Transfer to self: false
+Transfer to null: false
+Withdraw Infinity: false
+======== FINAL WALLET DETAILS ========
+Wallet1 
+Wallet2 
+Wallet1 Transactions: 2
+Wallet2 Transactions: 1
 
 ### Explanation
 
-**Why is there no setBalance() or getPin()? What could go wrong if balance were public?**
+ Why is there no setBalance() or getPin().What could go wrong if balance were public.?**
 
-[Your answer]
+[Encapsulation keeps sensitive data private so it can be accessed and modified through validated methods, preventing invalidate states, security leaks and bypassed rules.]
 
 ## Question 2: Inheritance (Transport Fares)
 

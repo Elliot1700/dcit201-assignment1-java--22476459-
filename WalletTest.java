@@ -2,10 +2,10 @@ public class WalletTest {
     public static void main(String[] args) {
         // Create two wallets
         MoMoWallet wallet1 =
-         new MoMoWallet("Alice", "1234567890", "1234");
+         new MoMoWallet("Alice", "0234567890", "1234");
        
          MoMoWallet wallet2 =
-         new MoMoWallet("Bob", "0987654321", "5678");
+         new MoMoWallet("Bob", "0287654321", "5678");
 
         System.out.println("======== DEPOSIT TESTS ========");
 
