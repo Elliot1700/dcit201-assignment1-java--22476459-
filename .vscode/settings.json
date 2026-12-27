@@ -4,5 +4,6 @@
         "Inheritance.Q2"
     ],
     "java.project.outputPath": "bin",
-    "java.configuration.updateBuildConfiguration": "automatic"
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.debug.settings.onBuildFailureProceed": true
 }

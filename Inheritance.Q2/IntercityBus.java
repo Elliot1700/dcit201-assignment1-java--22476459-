@@ -1,42 +1,24 @@
-// Placeholder Vehicle class to resolve type error
-class Vehicle {
-    private String registrationNumber;
-    private int capacity;
-    private double baseFare;
-
-    public Vehicle(String registrationNumber, int capacity, double baseFare) {
-        this.registrationNumber = registrationNumber;
-        this.capacity = capacity;
-        this.baseFare = baseFare;
-    }
-
-    public String getDetails() {
-        return "Registration: " + registrationNumber +
-               " | Capacity: " + capacity +
-               " | Base Fare: " + baseFare;
-    }
-}
-
 public class IntercityBus extends Vehicle {
-    
-    private String Company;
+
+    private String company;
 
     // Constructor
-    public IntercityBus(String registrationNumber, int capacity,
-         double baseFare, String company) {
+    public IntercityBus(String reg, int capacity,
+                        double baseFare, String company) {
 
-        super(registrationNumber, capacity, baseFare);
-        this.Company = company;
+        super(reg, capacity, baseFare);
+        this.company = company;
     }
-    //Getter for Company
-    public String getCompany() {
-        return Company;
-    }   
 
-    // Override getdetails
+    // Getter for company
+    public String getCompany() {
+        return company;
+    }
+
+    // Override getDetails
     @Override
     public String getDetails() {
         return super.getDetails() +
-               " | Company: " + Company;
+               " | Company: " + company;
     }
 }
