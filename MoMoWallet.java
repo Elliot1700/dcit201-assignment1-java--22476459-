@@ -72,4 +72,81 @@ public class MoMoWallet {
 
         return true;
     }
+    
+    // 5. Transfer method
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
+
+        if (to == null || to == this) {
+            return false;
+        }
+
+        if (amount <= 0 || !Double.isFinite(amount)) {
+            return false;
+        }
+
+        // Withdraw from sender
+        if (!this.withdraw(amount, pin)) {
+            return false;
+        }
+
+        // Deposit into receiver
+        if (!to.deposit(amount)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    // 6. Change PIN method
+    public boolean changePin(String oldPin, String newPin) {
+
+        if (!this.pin.equals(oldPin)) {
+            return false;
+        }
+
+        if (newPin == null || !newPin.matches("\\d{4}")) {
+            return false;
+        }
+
+        this.pin = newPin;
+
+        return true;
+    }
+
+    // 7. Getter methods only
+
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public int getTransactionCount() {
+        return transactionCount;
+    }
+
+    // 8. Masked phone number
+    public String getMaskedPhone() {
+        return phoneNumber.substring(0, 3)
+                + "**"
+                + phoneNumber.substring(7);
+    }
+
+    // 9. Override toString()
+    @Override
+    public String toString() {
+        return String.format(
+            "%s (%s): GHS %.2f",
+            ownerName,
+            getMaskedPhone(),
+            balance
+        );
+    }
 }
+
