@@ -1,4 +1,82 @@
 public class WalletTest {
+    private static class MoMoWallet {
+        private final String ownerName;
+        private final String phoneNumber;
+        private String pin;
+        private double balance;
+        private double dailyWithdrawals;
+        private int transactionCount;
+
+        public MoMoWallet(String ownerName, String phoneNumber, String pin) {
+            this.ownerName = ownerName;
+            this.phoneNumber = phoneNumber;
+            this.pin = pin;
+        }
+
+        public boolean deposit(double amount) {
+            if (!Double.isFinite(amount) || amount <= 0) {
+                return false;
+            }
+            balance += amount;
+            transactionCount++;
+            return true;
+        }
+
+        public boolean withdraw(double amount, String enteredPin) {
+            if (!Double.isFinite(amount) || amount <= 0
+                    || !pin.equals(enteredPin)
+                    || amount > balance
+                    || dailyWithdrawals + amount > 5000.0) {
+                return false;
+            }
+            balance -= amount;
+            dailyWithdrawals += amount;
+            transactionCount++;
+            return true;
+        }
+
+        public boolean transfer(MoMoWallet recipient, double amount, String enteredPin) {
+            if (recipient == null || recipient == this
+                    || !Double.isFinite(amount) || amount <= 0
+                    || !pin.equals(enteredPin)
+                    || amount > balance
+                    || dailyWithdrawals + amount > 5000.0) {
+                return false;
+            }
+            balance -= amount;
+            recipient.balance += amount;
+            dailyWithdrawals += amount;
+            transactionCount++;
+            recipient.transactionCount++;
+            return true;
+        }
+
+        public boolean changePin(String oldPin, String newPin) {
+            if (!pin.equals(oldPin) || newPin == null || !newPin.matches("\\d{4}")) {
+                return false;
+            }
+            pin = newPin;
+            transactionCount++;
+            return true;
+        }
+
+        public double getBalance() {
+            return balance;
+        }
+
+        public String getOwnerName() {
+            return ownerName;
+        }
+
+        public String getPhoneNumber() {
+            return phoneNumber;
+        }
+
+        public int getTransactionCount() {
+            return transactionCount;
+        }
+    }
+
     public static void main(String[] args) {
         // Create two wallets
         MoMoWallet wallet1 =
@@ -55,7 +133,13 @@ public class WalletTest {
         System.out.println("======== FINAL WALLET DETAILS ========");
         
             System.out.println("Wallet1 ");
+            System.out.println("Owner: " + wallet1.getOwnerName());
+            System.out.println("Phone: " + wallet1.getPhoneNumber());
+            System.out.println("Balance: " + wallet1.getBalance());
             System.out.println("Wallet2 ");
+            System.out.println("Owner: " + wallet2.getOwnerName());
+            System.out.println("Phone: " + wallet2.getPhoneNumber());
+            System.out.println("Balance: " + wallet2.getBalance());
 
             System.out.println("Wallet1 Transactions: " + wallet1.getTransactionCount());
             System.out.println("Wallet2 Transactions: " + wallet2.getTransactionCount()); 
