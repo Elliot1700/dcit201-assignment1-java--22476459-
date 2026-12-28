@@ -1,4 +1,6 @@
-    //Question 1: Implement a MoMoWallet class:
+   //22476459-Dentor Elliot Teye
+   
+   //Question 1: Implement a MoMoWallet class:
 public class MoMoWallet {
 
     // 1. Private fields (Encapsulation)
