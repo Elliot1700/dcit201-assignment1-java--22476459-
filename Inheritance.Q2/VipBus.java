@@ -4,8 +4,8 @@ public class VipBus extends IntercityBus {
 
     // Constructor
     public VipBus(String reg, int capacity,
-                  double baseFare, String company,
-                  boolean hasWifi) {
+     double baseFare, String company,
+     boolean hasWifi) {
 
         super(reg, capacity, baseFare, company);
         this.hasWifi = hasWifi;
@@ -21,6 +21,6 @@ public class VipBus extends IntercityBus {
     @Override
     public String getDetails() {
         return super.getDetails() +
-               " | Wi-Fi: " + hasWifi;
+      " Wi-Fi: " + hasWifi;
     }
 }

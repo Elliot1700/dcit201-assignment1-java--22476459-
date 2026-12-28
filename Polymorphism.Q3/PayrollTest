@@ -17,9 +17,9 @@ public class PayrollTest {
         // Test both bonus versions on the first employee
         Employee sample = staff[0];
         System.out.printf("Bonus (10%%) for %s: GHS %.2f%n",
-                sample.getName(), Payroll.calculateBonus(sample));
+            sample.getName(), Payroll.calculateBonus(sample));
         System.out.printf("Bonus (15%%) for %s: GHS %.2f%n",
-                sample.getName(), Payroll.calculateBonus(sample, 15.0));
+            sample.getName(), Payroll.calculateBonus(sample, 15.0));
 
         System.out.println("\n=== DESCRIPTIONS ===");
         for (Employee e : staff) {
