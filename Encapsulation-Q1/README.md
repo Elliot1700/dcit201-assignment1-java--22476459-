@@ -148,21 +148,30 @@ java NotificationTest
 ### Output
 
 ```
-[Paste your actual output here]
+[FAILED [Email]: Invalid recipient 'invalid-email.com'
+Sent via SMS to 0555987654 | Message: "Dear Student, please note that..." | Cost: GHS 0.10
+
+Total Cost of Valid Notifications: GHS 0.15
+
+=== SCHEDULING ALL SCHEDULABLE VALID NOTIFICATIONS ===
+SMS to 0244123456 scheduled for 2025-05-10 09:00
+Email to student@university.edu.gh scheduled for 2025-05-10 09:00
+SMS to 0555987654 scheduled for 2025-05-10 09:00
+PS C:\Users\user\OneDrive\Desktop\Pace\dcit201-assignment1-java--22476459-> ]
 ```
 
 ### Trying new Notification(...)
 
 Compiler error:
 
-[Paste the error here]
+[error: Notification is absent; cannot be intantiated]
 
-[Your explanation]
+[Notification is declared abstract, meaning it is an incomplete blueprint designed only to be subclassed. It contains abstract methods (getChannel(), isValidRecipient(), getCost()) with no bodies, so Java forbids creating direct instances of it.]
 
 **Why is Notification an abstract class while Schedulable is an interface?**
 
-[Your answer]
+[Notification is declared abstract, meaning it is an incomplete blueprint designed only to be subclassed. It contains abstract methods (getChannel(), isValidRecipient(), getCost()) with no bodies, so Java forbids creating direct instances of it.]
 
 ## AI Usage Statement
 
-[State which AI tool you used and how.]
+[I used ChatGPT to explain the assignment and used it to rectifer mistakes in my code.]
