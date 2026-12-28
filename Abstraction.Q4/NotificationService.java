@@ -1,0 +1,35 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class NotificationService {
+    private final List<Notification> notifications = new ArrayList<>();
+
+    public void add(Notification n) {
+        notifications.add(n);
+    }
+
+    public double sendAll() {
+        double totalCost = 0.0;
+        for (Notification n : notifications) {
+            System.out.println(n.send());
+            if (n.isValidRecipient()) {
+           totalCost += n.getCost();
+            }
+        }
+        return totalCost;
+    }
+
+    public void scheduleAll(String dateTime) {
+        for (Notification n : notifications) {
+            if (n.isValidRecipient()) {
+      try {
+     java.lang.reflect.Method scheduleMethod =
+      n.getClass().getMethod("schedule", String.class);
+     System.out.println(scheduleMethod.invoke(n, dateTime));
+         } catch (ReflectiveOperationException ignored) {
+     // Notifications that do not provide scheduling are skipped.
+                }
+            }
+        }
+    }
+}
