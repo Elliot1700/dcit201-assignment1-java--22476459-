@@ -1,4 +1,4 @@
-public class SmsNotification extends Notification implements Schedulable {
+public class SmsNotification extends Notification {
 
     public SmsNotification(String recipient, String message) {
         super(recipient, message);
@@ -22,7 +22,6 @@ public class SmsNotification extends Notification implements Schedulable {
         return blocks * 0.05;
     }
 
-    @Override
     public String schedule(String dateTime) {
         return "SMS to " + getRecipient() + " scheduled for " + dateTime;
     }
