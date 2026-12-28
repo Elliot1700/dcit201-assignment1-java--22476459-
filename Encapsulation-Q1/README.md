@@ -108,18 +108,32 @@ java PayrollTest
 ### Output
 
 ```
-[Paste your actual output here]
+[=== STAFF PAYROLL ===
+ID: EMP001 | Name: Kwame Mensah | Role: Salaried | Pay: GHS 5000.00
+ID: EMP002 | Name: Ama Serwaa | Role: Hourly | Pay: GHS 4750.00
+ID: EMP003 | Name: Kofi Boateng | Role: Commission | Pay: GHS 6000.00
+ID: EMP004 | Name: Esi Nyarko | Role: Intern | Pay: GHS 1200.00
+
+Total Payroll: GHS 16950.00
+Bonus (10%) for Kwame Mensah: GHS 500.00
+Bonus (15%) for Kwame Mensah: GHS 750.00
+
+=== DESCRIPTIONS ===
+Kwame Mensah is on a fixed amount.
+Ama Serwaa worked 180.0 hours.
+Kofi Boateng sold GHS 50000.0.
+Esi Nyarko is on a fixed amount.]
 ```
 
 ### Explanation
 
 **Which parts show compile-time polymorphism, and which show run-time polymorphism?**
 
-[Your answer]
+[Compile-time polymorphism is seen Payroll.java and calculate bonus. On the other hand, Run-time polymorphism is seen in calculatePay(), getRole(), and toString() on elements of the employee arry.]
 
 **Why does each employee print the correct role in an Employee[] array?**
 
-[Your answer]
+[The array holds super class references but each element points to a specific subclass object.]
 
 ## Question 4: Abstraction (Student Notification Service)
 
