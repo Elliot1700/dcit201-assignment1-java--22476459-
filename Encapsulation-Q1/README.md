@@ -59,13 +59,26 @@ java VehicleTest
 ### Output
 
 ```
-[Paste your actual output here]
+[Reg: GR-1234-24 | Capacity: 15 | Route: Accra - Madina
+Fare for 20 km: GH?26.0
+------------------------
+Reg: GR-5678-24 | Capacity: 4 | A/C: true
+Fare for 20 km: GH?360.0
+------------------------
+Reg: GT-1111-24 | Capacity: 45 | Company: STC
+Fare for 20 km: GH?60.0
+------------------------
+Reg: GT-2222-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: true
+Fare for 20 km: GH?105.0
+------------------------]
 ```
 
 ### Class hierarchy
 
 ```
-[Your text diagram]
+[===========Vehicle==========]
+[==Trotro==Taxi==IntercityBus==]
+[==================VipBus=====]
 ```
 
 ### Overriding getRegistrationNumber() in Taxi
@@ -73,10 +86,14 @@ java VehicleTest
 Compiler error:
 
 ```
-[Paste the error here]
+[]PS C: \Users\user\OneDrive\Desktop\Pace\dcit201-assignment1-java--22476459-> & 'C: \Users\u serl.vscode\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\java.exe
+•*-XX:+ShowCodeDetailsInExceptionMessages' '-cp' 'C:\Users\user\OneDrive\Desktop\Pace\dci
+t201-assignment1-java--22476459-\bin' 'VehicleTest' Error: Could not find or load main class VehicleTest
+Caused by: java. lang.ClassNotFoundException: VehicleTest
+4 PS C: \Users\user|OneDrive\Desktop\Pace\dcit201-assignment1-java--22476459->
 ```
 
-[Your explanation]
+[This means java is trying to run Vehicle Test, but it cannot find the compiled the file in the specified location]
 
 ## Question 3: Polymorphism (Staff Payroll)
 

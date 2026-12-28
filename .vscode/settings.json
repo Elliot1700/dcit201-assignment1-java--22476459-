@@ -1,9 +1,0 @@
-{
-    "java.project.sourcePaths": [
-        "Encapsulation-Q1",
-        "Inheritance.Q2"
-    ],
-    "java.project.outputPath": "bin",
-    "java.configuration.updateBuildConfiguration": "automatic",
-    "java.debug.settings.onBuildFailureProceed": true
-}
